@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Projetos - Portfólio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Estilos Globais */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Cabeçalho */
+        .main-title {
+            color: #2563eb;
+            font-size: 3.5em;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #4b5563;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        .divider {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .divider div {
+            width: 35px;
+            height: 4px;
+            border-radius: 2px;
+        }
+
+        .div-blue { background-color: #3b82f6; }
+        .div-green { background-color: #10b981; }
+        .div-purple { background-color: #8b5cf6; }
+
+        .meta-info {
+            color: #6b7280;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 80px;
+        }
+
+        /* Seção de Projetos */
+        .section-title {
+            color: #0f172a;
+            font-size: 2.2em;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            color: #6b7280;
+            font-size: 1em;
+            margin-bottom: 40px;
+        }
+
+        /* Grid de Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* Estilo Individual dos Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f3f4f6;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-header {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efeito visual de bolhas no cabeçalho dos cards para imitar a imagem */
+        .card-header::after {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0%, transparent 20%), 
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.08) 0%, transparent 20%),
+                radial-gradient(circle at 50% 100%, rgba(255,255,255,0.05) 0%, transparent 30%);
+            top: -25%;
+            left: -25%;
+        }
+
+        /* Cores de Fundo dos Cards */
+        .bg-blue { background: linear-gradient(135deg, #60a5fa, #3b82f6); }
+        .bg-teal { background: linear-gradient(135deg, #2dd4bf, #14b8a6); }
+        .bg-green { background: linear-gradient(135deg, #34d399, #10b981); }
+        .bg-purple { background: linear-gradient(135deg, #a78bfa, #8b5cf6); }
+
+        .card-body {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex-grow: 1;
+        }
+
+        .tag {
+            align-self: flex-start;
+            background-color: #eff6ff;
+            color: #2563eb;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 700;
+            border: 1px solid #bfdbfe;
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            color: #111827;
+            margin: 0;
+            font-weight: 800;
+        }
+
+        .card-text {
+            color: #6b7280;
+            font-size: 0.95em;
+            line-height: 1.6;
+            flex-grow: 1;
+            margin: 0;
+        }
+
+        /* Botão */
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(to right, #3b82f6, #2563eb);
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: opacity 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+        
+        .btn i {
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="text-center">
+        <h1 class="main-title">Meus Projetos</h1>
+        <p class="subtitle">Portfólio de projetos acadêmicos desenvolvidos na disciplina de<br>Desenvolvimento Web</p>
+        
+        <div class="divider">
+            <div class="div-blue"></div>
+            <div class="div-green"></div>
+            <div class="div-purple"></div>
+        </div>
+
+        <p class="meta-info">Entrega: 31/03/2026 | Apresentação: 5-10 minutos</p>
+    </header>
+
+    <section class="text-center">
+        <h2 class="section-title">Projetos Desenvolvidos</h2>
+        <p class="section-subtitle">Abaixo estão todos os projetos realizados durante o curso, com links para acessar cada<br>um deles.</p>
+
+        <div class="grid" style="text-align: left;">
+            
+            <div class="card border-blue">
+                <div class="card-header bg-blue">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div class="card-body">
+                    <span class="tag">Aula 7</span>
+                    <h3 class="card-title">Pesquisa PHP</h3>
+                    <p class="card-text">Projeto de pesquisa em PHP com funcionalidades avançadas de busca e filtros.</p>
+                    <a href="https://canva.link/a6c2oerojy3ki0b" target="_blank" class="btn">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Acessar Projeto &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header bg-teal">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <div class="card-body">
+                    <span class="tag">Aula 12</span>
+                    <h3 class="card-title">Hospedagem PHP - InfinityFree</h3>
+                    <p class="card-text">Primeira aplicação hospedada no InfinityFree com banco de dados integrado.</p>
+                    <a href="https://atividade1.infinityfree.me/cadastro-produtos-php/index.php" target="_blank" class="btn">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Acessar Projeto &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header bg-teal">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <div class="card-body">
+                    <span class="tag">Aula 12</span>
+                    <h3 class="card-title">Hospedagem PHP - InfinityFree</h3>
+                    <p class="card-text">Segunda aplicação hospedada no InfinityFree com recursos adicionais.</p>
+                    <a href="https://atividade1.infinityfree.me/cadastro-produtos-php/index.php" target="_blank" class="btn">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Acessar Projeto &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header bg-green">
+                    <i class="fa-regular fa-square-check"></i>
+                </div>
+                <div class="card-body">
+                    <span class="tag">Aula 18</span>
+                    <h3 class="card-title">Lista de Tarefas (TO DO)</h3>
+                    <p class="card-text">Aplicação de gerenciamento de tarefas hospedada no GitHub Pages.</p>
+                    <a href="#" class="btn">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Acessar Projeto &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header bg-purple">
+                    <i class="fa-solid fa-server"></i>
+                </div>
+                <div class="card-body">
+                    <span class="tag">Aula 15</span>
+                    <h3 class="card-title">Pesquisa: Requisições HTTP</h3>
+                    <p class="card-text">Documentação e exemplos práticos sobre requisições HTTP e APIs REST.</p>
+                    <a href="https://canva.link/oummue5ebg2gs92" target="_blank" class="btn">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Acessar Projeto &rarr;
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+</body>
+</html>
